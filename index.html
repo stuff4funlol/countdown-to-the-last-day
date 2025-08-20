@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8">
+  <title>Untitled</title>
+  
+
+</head>
+<body>
+<!-- partial:index.partial.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Calendar Days Countdown</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #222;
+    color: #eee;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+  }
+  #daysRemaining {
+    font-size: 10vw;
+    font-weight: bold;
+  }
+  #countdown {
+    font-size: 3vw;
+    margin-top: 20px;
+    font-family: monospace;
+  }
+</style>
+</head>
+<body>
+
+<div id="daysRemaining">Loading...</div>
+<div id="countdown">--:--:--</div>
+
+<script>
+const finalDay = new Date("2026-05-28T00:00:00");
+
+function calculateRemainingDays(today, finalDay) {
+  const start = new Date(today);
+  start.setHours(0,0,0,0);
+
+  const end = new Date(finalDay);
+  end.setHours(0,0,0,0);
+
+  const msPerDay = 24 * 60 * 60 * 1000;
+  const diffTime = end - start;
+
+  return Math.max(0, Math.floor(diffTime / msPerDay) + 1);
+}
+
+function formatTime(seconds) {
+  const h = String(Math.floor(seconds / 3600)).padStart(2, '0');
+  const m = String(Math.floor((seconds % 3600) / 60)).padStart(2, '0');
+  const s = String(seconds % 60).padStart(2, '0');
+  return `${h}:${m}:${s}`;
+}
+
+function update() {
+  const now = new Date();
+  const todayMidnight = new Date(now);
+  todayMidnight.setHours(0,0,0,0);
+
+  const remainingDays = calculateRemainingDays(todayMidnight, finalDay);
+
+  const nextMidnight = new Date(todayMidnight);
+  nextMidnight.setDate(nextMidnight.getDate() + 1);
+  const secondsLeft = Math.floor((nextMidnight - now) / 1000);
+
+  document.getElementById("daysRemaining").textContent = remainingDays;
+  document.getElementById("countdown").textContent = formatTime(secondsLeft);
+}
+
+update();
+setInterval(update, 1000);
+</script>
+
+</body>
+</html>
+<!-- partial -->
+  
+</body>
+</html>
